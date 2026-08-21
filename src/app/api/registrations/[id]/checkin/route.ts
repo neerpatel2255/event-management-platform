@@ -50,7 +50,7 @@ export async function POST(
           tokenUsed: true
         } 
       },
-      { new: true }
+      { returnDocument: 'after' }
     ).populate('attendeeId');
 
     if (!registration) {

@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "concurrently \"next dev\" \"node socket-server/server.js\"",
+    "dev": "concurrently \"PORT=3000 next dev\" \"PORT=3001 node socket-server/server.js\"",
     "build": "next build",
     "start": "next start",
     "lint": "next lint",

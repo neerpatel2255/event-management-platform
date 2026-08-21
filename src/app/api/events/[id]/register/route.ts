@@ -24,7 +24,7 @@ export async function POST(req: NextRequest, { params }: { params: { id: string 
         $expr: { $lt: ["$registeredCount", "$capacity"] } 
       },
       { $inc: { registeredCount: 1 } },
-      { new: true }
+      { returnDocument: 'after' }
     );
 
     if (!updatedEvent) {

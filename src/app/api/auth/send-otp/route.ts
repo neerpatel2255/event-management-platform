@@ -36,7 +36,7 @@ export async function POST(req: NextRequest) {
     await Otp.findOneAndUpdate(
       { email },
       { otp: otpCode, createdAt: new Date() },
-      { upsert: true, new: true }
+      { upsert: true, returnDocument: 'after' }
     );
 
     // MOCK EMAIL SENDING fallback for dev

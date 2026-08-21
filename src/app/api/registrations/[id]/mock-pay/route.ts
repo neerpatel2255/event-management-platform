@@ -49,7 +49,7 @@ export async function POST(req: NextRequest, { params }: { params: { id: string 
           amountPaid 
         } 
       },
-      { new: true }
+      { returnDocument: 'after' }
     );
 
     if (!updated) {
