@@ -7,6 +7,24 @@ import Link from 'next/link';
 import toast from 'react-hot-toast';
 import { MapPin, Calendar, Clock, CreditCard, Users, CheckCircle2 } from 'lucide-react';
 
+const getGradient = (seed: string) => {
+  const colors = [
+    'from-rose-400 to-orange-300',
+    'from-blue-400 to-emerald-400',
+    'from-violet-400 to-fuchsia-400',
+    'from-cyan-400 to-blue-500',
+    'from-amber-300 to-orange-500',
+    'from-emerald-400 to-cyan-400',
+    'from-indigo-400 to-cyan-400',
+    'from-pink-400 to-rose-400'
+  ];
+  let hash = 0;
+  for (let i = 0; i < seed.length; i++) {
+    hash = seed.charCodeAt(i) + ((hash << 5) - hash);
+  }
+  return colors[Math.abs(hash) % colors.length];
+};
+
 export default function AttendeeEventDetails({ params }: { params: { id: string } }) {
   const { user, isLoading, logout } = useSession();
   const router = useRouter();
@@ -119,8 +137,10 @@ export default function AttendeeEventDetails({ params }: { params: { id: string 
         </div>
 
         {/* Top Banner */}
-        <div className="h-64 bg-slate-100 rounded-2xl mb-8 flex items-center justify-center border border-slate-200 shadow-sm overflow-hidden">
-          <Calendar className="w-16 h-16 text-slate-300" />
+        <div className={`h-64 rounded-2xl mb-8 flex items-center justify-center border border-slate-200 shadow-sm overflow-hidden bg-gradient-to-br ${getGradient(event._id)}`}>
+          <span className="text-white/30 text-8xl font-black mix-blend-overlay tracking-tighter uppercase">
+            {event.name.substring(0, 2)}
+          </span>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
